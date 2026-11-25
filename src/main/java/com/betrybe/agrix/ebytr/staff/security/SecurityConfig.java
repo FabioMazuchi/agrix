@@ -40,7 +40,7 @@ public class SecurityConfig {
   }
 
   /**
-   * Security security filter chain.
+   * Security filter chain.
    *
    * @param httpSecurity the http security
    * @return the security filter chain
@@ -65,7 +65,7 @@ public class SecurityConfig {
   }
 
   /**
-   * Password encoder password encoder.
+   * Password encoder.
    *
    * @return the password encoder
    */
@@ -75,7 +75,7 @@ public class SecurityConfig {
   }
 
   /**
-   * Authentication manager authentication manager.
+   * Authentication manager.
    *
    * @param authenticationConfiguration the authentication configuration
    * @return the authentication manager
