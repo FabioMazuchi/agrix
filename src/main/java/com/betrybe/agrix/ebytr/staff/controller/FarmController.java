@@ -9,7 +9,6 @@ import com.betrybe.agrix.ebytr.staff.service.FarmService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,7 +39,7 @@ public class FarmController {
   }
 
   /**
-   * Create farm farm dto.
+   * Create farm dto.
    *
    * @param farmCreationDto the farm creation dto
    * @return the farm dto
@@ -60,7 +59,6 @@ public class FarmController {
    * @return the list
    */
   @GetMapping
-  @Secured({"ADMIN", "MANAGER", "USER"})
   public List<FarmDto> findAllFarms() {
     return farmService.findAll().stream()
             .map(FarmDto::fromEntity).toList();

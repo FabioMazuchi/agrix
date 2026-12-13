@@ -7,7 +7,6 @@ import com.betrybe.agrix.ebytr.staff.service.FertilizerService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -38,7 +37,7 @@ public class FertilizerController {
   }
 
   /**
-   * Create fertilizer fertilizer dto.
+   * Create fertilizer dto.
    *
    * @param fertilizerCreationDto the fertilizer creation dto
    * @return the fertilizer dto
@@ -56,7 +55,6 @@ public class FertilizerController {
    * @return the list
    */
   @GetMapping
-  @Secured("ADMIN")
   public List<FertilizerDto> findAllFertilizers() {
     return fertilizerService.getFertilizers()
             .stream().map(FertilizerDto::fromEntity).toList();
