@@ -10,7 +10,6 @@ Projeto desenvolvido para demonstrar conhecimentos em desenvolvimento back-end c
 
 | Recurso | Endereço |
 |---|---|
-|
 | Swagger local | http://localhost:8080/swagger-ui/index.html |
 
 ## 🧰 Tecnologias
