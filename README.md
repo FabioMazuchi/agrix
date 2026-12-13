@@ -1,6 +1,6 @@
 # Agrix 🌱
 
-API REST para gerenciamento de fazendas, plantações e fertilizantes, desenvolvida com **Java 17**, **Spring Boot 3**, **Spring Data JPA**, **H2** e **Swagger/OpenAPI**.
+API REST para gerenciamento de fazendas, plantações e fertilizantes, desenvolvida com **Java 17**, **Spring Boot 3**, **Spring Data JPA**, **H2** e **Swagger/OpenAPI**
 
 ## 👨‍💻 Sobre
 
