@@ -1,6 +1,5 @@
 package com.betrybe.agrix.ebytr.staff.security;
 
-import com.betrybe.agrix.ebytr.staff.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
