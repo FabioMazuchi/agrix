@@ -25,7 +25,8 @@ public class OpenApiConfig {
             .info(new Info()
                     .title("Agrix API")
                     .version("1.0.0")
-                    .description("API REST para gerenciamento de fazendas, plantações e fertilizantes, desenvolvida com Java, Spring Boot, Spring Data JPA, H2, MySQL e Swagger/OpenAPI"))
+                    .description(
+                            "API REST para gerenciamento de fazendas, plantações e fertilizantes"))
             .components(new Components()
                     .addSecuritySchemes("bearerAuth",
                             new SecurityScheme()
