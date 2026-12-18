@@ -23,9 +23,9 @@ public class OpenApiConfig {
   OpenAPI api() {
     return new OpenAPI()
             .info(new Info()
-                    .title("JWT Railway API")
+                    .title("Agrix API")
                     .version("1.0.0")
-                    .description("API de exemplo com Spring Boot, JWT e MySQL."))
+                    .description("API REST para gerenciamento de fazendas, plantações e fertilizantes, desenvolvida com Java, Spring Boot, Spring Data JPA, H2, MySQL e Swagger/OpenAPI"))
             .components(new Components()
                     .addSecuritySchemes("bearerAuth",
                             new SecurityScheme()
