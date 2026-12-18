@@ -8,9 +8,17 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * The type OpenAPI config.
+ */
 @Configuration
 public class OpenApiConfig {
 
+  /**
+   * Api OpenAPI.
+   *
+   * @return the OpenAPI
+   */
   @Bean
   OpenAPI api() {
     return new OpenAPI()

@@ -10,8 +10,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * The type Auth controller.
+ */
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -20,12 +27,28 @@ public class AuthController {
   private final TokenService tokenService;
   private final PersonService personService;
 
-  public AuthController(AuthenticationManager authenticationManager, TokenService tokenService, PersonService personService) {
+  /**
+   * Instantiates a new Auth controller.
+   *
+   * @param authenticationManager the authentication manager
+   * @param tokenService          the token service
+   * @param personService         the person service
+   */
+  public AuthController(
+          AuthenticationManager authenticationManager,
+          TokenService tokenService,
+          PersonService personService) {
     this.authenticationManager = authenticationManager;
     this.tokenService = tokenService;
     this.personService = personService;
   }
 
+  /**
+   * Create person dto.
+   *
+   * @param personCreateDto the person create dto
+   * @return the person dto
+   */
   @PostMapping("/cadastrar")
   @ResponseStatus(HttpStatus.CREATED)
   public PersonDto createPerson(@RequestBody PersonCreateDto personCreateDto) {
@@ -33,9 +56,16 @@ public class AuthController {
             personService.create(personCreateDto.toEntity()));
   }
 
+  /**
+   * Login token dto.
+   *
+   * @param authDto the auth dto
+   * @return the token dto
+   */
   @PostMapping("/login")
   public TokenDto login(@RequestBody AuthDto authDto) {
-    UsernamePasswordAuthenticationToken usernamePasswordAuth = new UsernamePasswordAuthenticationToken(authDto.username(), authDto.password());
+    UsernamePasswordAuthenticationToken usernamePasswordAuth =
+            new UsernamePasswordAuthenticationToken(authDto.username(), authDto.password());
 
     Authentication auth = authenticationManager.authenticate(usernamePasswordAuth);
     String token = tokenService.generateToken(auth.getName());
