@@ -1,11 +1,11 @@
-FROM maven:3-openjdk-17 as build-image
-WORKDIR /to-build-app
-COPY . .
-RUN mvn dependency:go-offline
-RUN mvn clean package
+FROM maven:3.9.9-eclipse-temurin-17 as build
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B clean package -DskipTests
 
-# 2º ESTÁGIO
-FROM eclipse-temurin:17-jre-alpine
-COPY --from=build-image /to-build-app/target/agrix-1.0-SNAPSHOT.jar /app/app.jar
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/agrix-1.0-SNAPSHOT.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
